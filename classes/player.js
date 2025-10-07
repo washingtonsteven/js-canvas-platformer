@@ -14,6 +14,7 @@ class Player {
     this.grounded = false;
     this.stageProps = stageProps;
     this.score = 0;
+    this.hasMoved = false;
   }
 
   move(horizontal, vertical) {
@@ -27,6 +28,7 @@ class Player {
         this.jumping = true;
         this.grounded = false;
         this.velY = -this.speed*2
+        this.hasMoved = true;
       }
     }
 
@@ -36,6 +38,16 @@ class Player {
 
     this.x += this.velX;
     this.y += this.velY;
+
+    if (this.hasMoved) {
+      let heights = [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000];
+      for (let n=1; n<heights.length; n++) {
+        // detection is a bit buggy, jumping on a platform is required to populate
+        if (this.y <= this.stageProps.height - heights[n]) {
+          this.score = Math.max(this.score, parseInt(heights[n] / 100 - 1));
+        }
+      };
+    }
 
     //keep the player on screen
     //no longer needed if the Level has wall objects

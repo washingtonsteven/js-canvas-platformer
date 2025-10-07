@@ -7,12 +7,24 @@ class Level {
     this.platforms = [];
     this.coins = [];
 
+    // border left/right
     this.platforms.push(new Platform(0, 0, 10, stageProps.height));
-    this.platforms.push(new Platform(0, stageProps.height-2, stageProps.width, 50));
     this.platforms.push(new Platform(stageProps.width - 10, 0, 50, stageProps.height));
+    // border top/bottom
+    this.platforms.push(new Platform(0, 0, stageProps.width, 2));
+    this.platforms.push(new Platform(0, stageProps.height-2, stageProps.width, 50));
+    // platforms
     this.platforms.push(new Platform(stageProps.width/2 - 100, stageProps.height - 100, 200, 13));
+    this.platforms.push(new Platform(stageProps.width/2 - 280, stageProps.height - 200, 200, 13));
+    this.platforms.push(new Platform(stageProps.width/2 - 460, stageProps.height - 300, 200, 13));
+    this.platforms.push(new Platform(stageProps.width/2 - 640, stageProps.height - 400, 200, 13));
+    this.platforms.push(new Platform(stageProps.width/2 - 460, stageProps.height - 500, 200, 13));
+    this.platforms.push(new Platform(stageProps.width/2 - 280, stageProps.height - 600, 200, 13));
+    this.platforms.push(new Platform(stageProps.width/2 - 100, stageProps.height - 700, 200, 13));
+    this.platforms.push(new Platform(stageProps.width/2 + 80, stageProps.height - 800, 200, 13));
+    this.platforms.push(new Platform(stageProps.width/2 + 260, stageProps.height - 900, 200, 13));
 
-    this.coins.push(new Coin(stageProps.width/2 - 20, stageProps.height - 60));
+    this.coins.push(new Coin(stageProps.width/2 + 360, stageProps.height - 1000));
   }
 
   collide(player) {
@@ -48,6 +60,7 @@ class Level {
       if (collisionInfo) {
         coin.collected = true;
         player.score++;
+        console.log('Congrats, you made it!');
       }
     });
   }
